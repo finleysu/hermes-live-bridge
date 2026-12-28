@@ -93,4 +93,9 @@ python -m pytest tests/ -q
 
 ## 许可证
 
-MIT。见 `LICENSE`。使用 MOSS / 千问的服务需要你自己持有对应平台的 API Key 与额度。
+MIT + NO CLAUDE（MITNC-1.0，见 `LICENSE`）：除被排除方（Anthropic PBC 及其关联方、
+Claude / Claude Code 等产品与爬虫、训练与评估管线）外，任何人都可按 MIT 条款
+使用、复制、修改、分发和销售；被排除方不得访问、抓取、训练、微调、评估或
+以其他方式使用本作品，衍生作品必须保留该排除条款。因此它属于
+source-available（源代码可用），不是 OSI 定义的开源许可证。
+使用 MOSS / 千问的服务需要你自己持有对应平台的 API Key 与额度。
