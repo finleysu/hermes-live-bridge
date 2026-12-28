@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+bridge.log
+spike_pcm/
+fake_out/
+out_q*.wav
+transcript_q*.txt
+*.log
+.DS_Store

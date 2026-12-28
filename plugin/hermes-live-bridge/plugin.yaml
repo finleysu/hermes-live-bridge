@@ -1,0 +1,4 @@
+name: hermes-live-bridge
+version: 1.0.0
+description: "Point Hermes desktop's grok-live engine row at a local realtime bridge (MOSS-Live or Qwen-Omni-Realtime). Memory-patch only; no Hermes core edits."
+author: hermes-live-bridge contributors
