@@ -26,6 +26,26 @@ Hermes 桌面端的渲染器（renderer）只认固定的一张语音引擎表�
 > 两家上游接口并不一样（见 `docs/PROTOCOLS.md`），能共用的是“渲染器这一侧”：
 > 同一套插件、同一个本地端点形状、同一套工具转交语义。桥按上游分别适配。
 
+## 状态 / Status
+
+- **MOSS 桥**：已实测跑通（双工对话、打断、工具转交、静默待机、语速调节均验证过）；
+  发布版与实测版仅差脱敏改动（路径/人设/音色改配置项）。
+- **千问桥**：由已实测过的旧版桥还原并参数化；消息翻译有离线单元测试覆盖，
+  发布版形态下首次实连前请先跑 `tests/`，再用小额额度自测。
+- 依赖：Python 3.11+ 与 `bridges/requirements.txt`（仅 `websockets`）；
+  桌面端为 Windows 实测，桥本体是跨平台 Python，仅自启脚本需按系统自行适配。
+
+## 目录结构
+
+```
+bridges/   moss_live_bridge.py（MOSS 完整状态机） / qwen_live_bridge.py（千问薄翻译）
+plugin/    hermes-live-bridge（只改 grok-live 一行的用户插件）
+examples/  fake_renderer_test.py（假渲染器端到端测试，会真实连上游计费）
+tests/     test_transforms.py（离线翻译单元测试，不联网）
+docs/      PROTOCOLS.md（三套协议逐项对照与接入坑）
+.env.example  配置模板（不要把真密钥填进这个文件提交）
+```
+
 ## 快速开始（MOSS 为例）
 
 1. 准备 MOSS 平台的 API Key（https://platform.moss.cn/）。
